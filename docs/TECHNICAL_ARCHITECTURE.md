@@ -214,3 +214,27 @@ technical blueprint has been reviewed and approved.
 
 All unresolved technical decisions must be
 documented before implementation.
+
+## 14. Owner-approved Minecraft compatibility policy — 2026-12-26
+
+Initial target: Minecraft Bedrock 26.70 (the official changelog uses the technical version label 1.26.70).
+
+The compatibility system must:
+- Keep the Minecraft product version separate from Script API module semantic versions.
+- Support Stable and Beta Script API profiles independently.
+- Recommend Stable for normal dependable builds.
+- Mark Beta builds experimental and require the relevant world experiment.
+- Record exact module names and versions in each behavior pack manifest.
+- Never silently change a project's pinned Minecraft target.
+- Add each newer Minecraft release only after official documentation review, schema updates, static fixtures and actual import/runtime tests where available.
+- Display support state as Supported, Experimental or Not yet verified.
+
+The official Minecraft 26.70 changelog lists @minecraft/server 2.12.0 as released stable and 2.13.0-beta as added beta. These are initial research facts, not permission to assume every API module has the same version or compatibility. Verify each module separately.
+
+## 15. Owner-approved release and budget direction
+
+- Private use is the initial audience.
+- Public release is optional and requires extensive stability/security testing plus a separate owner decision.
+- The product may remain private indefinitely.
+- Budget ceiling remains strict $0; paid service, paid trial, paid API call or billing activation requires separate explicit approval.
+- Full planned addon and 3D scope remains the long-term product target.
