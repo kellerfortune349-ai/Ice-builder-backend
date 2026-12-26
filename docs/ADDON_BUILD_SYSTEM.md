@@ -79,10 +79,14 @@ Rule: Never label an untested addon as in-game tested.
 
 9. Compatibility and version policy
 
+- Initial target: Minecraft Bedrock 26.70 (the official changelog labels this release 1.26.70).
 - Every project must pin an explicit target Minecraft Bedrock version.
 - Script API dependencies must be recorded separately from the Minecraft product version; they are not the same version number.
-- Use stable Script API modules by default.
-- Beta/preview APIs are opt-in only, clearly labelled experimental and must never be silently inserted into a normal project.
+- Support both Stable and Beta Script API tracks through separate compatibility profiles.
+- Stable APIs are the default recommendation for dependable projects.
+- Beta APIs are opt-in, clearly labelled experimental, and require the relevant Beta APIs world experiment.
+- Never silently mix a Beta dependency into a Stable profile. Record every module name and exact module version separately from the Minecraft game version.
+- For 26.70, the official changelog lists @minecraft/server 2.12.0 as released stable and 2.13.0-beta as added beta. Verify every additional module independently against official documentation before use.
 - Maintain versioned schemas for manifests, entity definitions, blocks, items, geometry, animations, animation controllers, render controllers and Script API dependencies.
 - A new Minecraft release must not silently rewrite an existing project's target version.
 - Validate against the exact selected target profile and report unsupported or deprecated fields.
@@ -165,6 +169,17 @@ For each supported release profile, maintain:
 
 A test result for one version must not be generalized to every version or platform.
 
+For the initial 26.70 profile, verify the exact 1.26.70 content format versions, manifest requirements and each Script API module independently. The Minecraft product version and @minecraft/server semantic version are different version systems. The official 26.70 changelog uses 1.26.70 in its technical notes and lists @minecraft/server 2.12.0 stable plus 2.13.0-beta; the Beta track is not a promise of backwards compatibility.
+
+Future-version update workflow:
+1. Add a candidate release profile without changing existing project profiles.
+2. Review official changelog and creator documentation.
+3. Update schemas, module compatibility data and feature support notes.
+4. Run static fixture tests for manifests, content, scripts and packages.
+5. Run import/runtime tests on the target Minecraft release when available.
+6. Mark the profile Supported, Experimental or Not yet verified.
+7. Keep prior profiles available for projects pinned to older versions.
+
 14. Android delivery
 
 - Provide a direct authorized .mcaddon download.
@@ -185,8 +200,8 @@ Research date: 2026-12-26. Recheck schemas and version mappings against the sele
 
 16. Remaining decisions
 
-- First supported Minecraft release and platform profile.
-- Whether initial release is stable-API-only (recommended) and which stable API versions are in scope.
+- Verify the complete 26.70 / 1.26.70 format and module matrix against official documentation.
+- Maintain separate stable and beta profile fixtures and tests.
 - Numeric upload/archive/build limits.
 - ZIP library and worker runtime.
 - Exact automated schema validator strategy.
