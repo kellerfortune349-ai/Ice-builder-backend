@@ -11,67 +11,92 @@
 </head>
 <body>
   <div class="app-shell">
-    <header class="topbar">
-      <a class="brand" href="/" aria-label="ICE BUILDER AI home">
-        <span class="brand-mark" aria-hidden="true">I</span>
-        <span><strong>ICE BUILDER</strong><small>AI WORKSPACE</small></span>
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-page="chat" aria-label="ICE BUILDER AI home">
+        <span class="brand-mark">I</span><span class="brand-copy"><strong>ICE BUILDER</strong><small>AI WORKSPACE</small></span>
       </a>
-      <div class="topbar-right">
-        <span class="environment-tag">FOUNDATION BUILD</span>
-        <span class="status-indicator"><i id="health-dot"></i><span id="health-label">Checking service</span></span>
+      <button class="new-chat" data-page="chat"><span>＋</span> New chat</button>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-page="chat"><span>◉</span> AI Chat</button>
+        <button class="nav-item" data-page="make-addon"><span>✦</span> Make Addon <b class="nav-new">NEW</b></button>
+        <button class="nav-item" data-page="projects"><span>▣</span> My Projects</button>
+        <button class="nav-item" data-page="agents"><span>⬡</span> AI Team</button>
+        <div class="nav-label nav-spaced">ENGINES</div>
+        <button class="nav-item" data-page="models"><span>◇</span> 3D Model Studio</button>
+        <button class="nav-item" data-page="textures"><span>▧</span> Texture Lab</button>
+        <button class="nav-item" data-page="builds"><span>⌘</span> Builds & Exports</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="connection"><i id="health-dot"></i><span id="health-label">Checking backend…</span></div>
+        <button class="nav-item settings-item" data-page="settings"><span>⚙</span> Settings</button>
+        <div class="owner-mark"><span class="owner-dot"></span><span><strong>ICE SOLO TEAM</strong><small>PRIVATE WORKSPACE</small></span></div>
       </div>
-    </header>
+    </aside>
 
-    <main>
-      <section class="hero">
-        <div class="eyebrow">ICE SOLO TEAM <span></span> STAGE 1</div>
-        <h1>Build beyond<br><em>the ordinary.</em></h1>
-        <p class="hero-copy">Your Minecraft Bedrock creation workspace is taking shape. The foundation is online; the specialist engines will be added in later stages.</p>
-        <div class="hero-actions">
-          <a class="primary-link" href="#workspace">Open workspace <span aria-hidden="true">↘</span></a>
-          <span class="version-note">BEDROCK TARGET · 26.70</span>
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation">☰</button>
+        <div class="topbar-title"><span class="crumb">ICE BUILDER AI</span><span class="crumb-divider">/</span><strong id="page-title">AI Chat</strong></div>
+        <div class="topbar-right"><span class="version-chip">BEDROCK 26.70</span><span class="private-chip">PRIVATE</span></div>
+      </header>
+
+      <section class="page active-page" id="page-chat">
+        <div class="chat-wrap">
+          <div class="welcome-block">
+            <div class="welcome-symbol">I<span>✦</span></div>
+            <div class="eyebrow">YOUR BEDROCK DEVELOPMENT PARTNER</div>
+            <h1>What are we<br><em>building today?</em></h1>
+            <p>Plan an addon, design an entity, work through scripts or organize your next project.</p>
+          </div>
+          <div class="quick-grid">
+            <button class="quick-card" data-page="make-addon"><span>✦</span><strong>Make an addon</strong><small>Start with an idea or prompt</small></button>
+            <button class="quick-card" data-page="models"><span>◇</span><strong>Create a 3D model</strong><small>Geometry, textures and animations</small></button>
+            <button class="quick-card" data-page="projects"><span>▣</span><strong>Open a project</strong><small>Continue your Bedrock work</small></button>
+            <button class="quick-card" data-page="agents"><span>⬡</span><strong>Meet the AI team</strong><small>See the planned specialist agents</small></button>
+          </div>
+          <form class="chat-composer" id="chat-form">
+            <label class="sr-only" for="chat-input">Message ICE BUILDER AI</label>
+            <textarea id="chat-input" rows="2" placeholder="Message ICE BUILDER AI…" ></textarea>
+            <div class="composer-bottom"><span>AI chat engine is not connected yet</span><button type="submit" aria-label="Send message">↑</button></div>
+          </form>
+          <p class="fine-print">Foundation preview · Messages are not sent to an AI provider yet.</p>
         </div>
       </section>
 
-      <section id="workspace" class="workspace">
-        <div class="section-heading">
-          <div><span class="eyebrow">CONTROL CENTER</span><h2>Workspace overview</h2></div>
-          <span class="private-label">PRIVATE-FIRST</span>
-        </div>
-
-        <div class="overview-grid">
-          <article class="panel main-panel">
-            <div class="panel-top"><span class="panel-icon">✦</span><span class="muted-label">PROJECT SPACE</span></div>
-            <h3>Your next addon<br>starts here.</h3>
-            <p>Project creation, AI chat, agent coordination and build tools will be connected in upcoming stages.</p>
-            <span class="coming-soon">PROJECT SYSTEM · UPCOMING</span>
-          </article>
-
-          <article class="panel">
-            <div class="panel-top"><span class="panel-icon">⌘</span><span class="muted-label">SYSTEM STATUS</span></div>
-            <h3 id="api-status">Connecting…</h3>
-            <p id="api-detail">Checking the local application API.</p>
-            <span class="status-foot"><i id="api-dot"></i> BACKEND HEALTH</span>
-          </article>
-
-          <article class="panel">
-            <div class="panel-top"><span class="panel-icon">◈</span><span class="muted-label">BUILD TARGET</span></div>
-            <h3>Bedrock 26.70</h3>
-            <p>Stable and Beta Script API profiles will remain separate. Compatibility is verified before a profile is marked supported.</p>
-            <span class="status-foot">VERSION-PINNED PROJECTS</span>
-          </article>
-
-          <article class="panel">
-            <div class="panel-top"><span class="panel-icon">⬡</span><span class="muted-label">AI TEAM</span></div>
-            <h3>8 specialist agents</h3>
-            <p>The orchestration system is planned. No agent or provider is connected in this foundation build.</p>
-            <span class="coming-soon">AGENT SYSTEM · UPCOMING</span>
-          </article>
+      <section class="page" id="page-make-addon">
+        <div class="content-wrap">
+          <div class="page-kicker">ADDON CREATION</div>
+          <h1 class="page-heading">Make an <em>addon.</em></h1>
+          <p class="page-lead">Describe what you want to create. This is the future addon-builder workspace; generation and packaging are not connected yet.</p>
+          <form class="builder-panel" id="addon-form">
+            <label for="addon-name">Addon name</label>
+            <input id="addon-name" maxlength="60" placeholder="e.g. Frostbound Weapons">
+            <label for="addon-idea">What should your addon do?</label>
+            <textarea id="addon-idea" rows="5" placeholder="Describe the items, blocks, entities, abilities, recipes or gameplay you want…"></textarea>
+            <div class="builder-options">
+              <div><label for="api-profile">Script API profile</label><select id="api-profile"><option value="Stable">Stable (recommended)</option><option value="Beta">Beta (experimental)</option><option value="No scripts">No scripts</option></select></div>
+              <div><label for="target-version">Minecraft version</label><select id="target-version"><option>26.70</option></select></div>
+            </div>
+            <button class="primary-button" type="submit">Prepare addon brief <span>↗</span></button>
+            <p class="form-note">This prepares a local planning brief only. It does not generate files or call an AI service.</p>
+          </form>
+          <div class="result-panel hidden" id="addon-result" aria-live="polite"><div class="result-title">YOUR ADDON BRIEF <span>LOCAL PREVIEW</span></div><pre id="brief-output"></pre><button class="secondary-button" id="copy-brief" type="button">Copy brief</button></div>
         </div>
       </section>
+
+      <section class="page" id="page-projects"><div class="content-wrap"><div class="page-kicker">YOUR WORK</div><h1 class="page-heading">My <em>projects.</em></h1><p class="page-lead">Your project library will live here. Project saving and file management are coming in a later stage.</p><div class="empty-state"><span>▣</span><h2>No projects yet</h2><p>Create your first addon when the project engine is connected.</p><button class="primary-button" data-page="make-addon">Start an addon ↗</button></div></div></section>
+
+      <section class="page" id="page-agents"><div class="content-wrap"><div class="page-kicker">MULTI-AGENT SYSTEM</div><h1 class="page-heading">The AI <em>team.</em></h1><p class="page-lead">Eight specialist roles are planned. They are not running or connected in this foundation preview.</p><div class="agent-grid" id="agent-grid"></div></div></section>
+
+      <section class="page" id="page-models"><div class="content-wrap"><div class="page-kicker">ICE 3D ENGINE</div><h1 class="page-heading">3D Model <em>Studio.</em></h1><p class="page-lead">A dedicated space for Bedrock geometry, bones, UVs, textures, rigs and animations.</p><div class="empty-state"><span>◇</span><h2>Model Studio is planned</h2><p>AI model generation, editing, preview and validation will be added after the 3D integration and Android tests.</p></div></div></section>
+
+      <section class="page" id="page-textures"><div class="content-wrap"><div class="page-kicker">ICE TEXTURE LAB</div><h1 class="page-heading">Texture <em>Lab.</em></h1><p class="page-lead">Texture creation, UV layout and material tools will be connected here.</p><div class="empty-state"><span>▧</span><h2>Texture tools are upcoming</h2><p>No texture generation is connected in this build.</p></div></div></section>
+
+      <section class="page" id="page-builds"><div class="content-wrap"><div class="page-kicker">VALIDATION & EXPORT</div><h1 class="page-heading">Builds & <em>exports.</em></h1><p class="page-lead">Track validation, build logs and downloadable .mcaddon packages here.</p><div class="empty-state"><span>⌘</span><h2>No builds yet</h2><p>The build worker and Bedrock validator have not been implemented.</p></div></div></section>
+
+      <section class="page" id="page-settings"><div class="content-wrap"><div class="page-kicker">PREFERENCES</div><h1 class="page-heading">Workspace <em>settings.</em></h1><div class="settings-card"><h2>Project defaults</h2><p><strong>Minecraft target</strong><span>26.70</span></p><p><strong>Default Script API</strong><span>Stable</span></p><p><strong>Privacy</strong><span>Private-first</span></p><p><strong>Budget</strong><span>$0 — no paid services</span></p></div></div></section>
     </main>
-
-    <footer><span>ICE BUILDER AI</span><span>BUILT BY ICE SOLO TEAM</span><span>FOUNDATION · 0.1.0</span></footer>
   </div>
 </body>
 </html>
