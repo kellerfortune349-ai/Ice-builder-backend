@@ -1,6 +1,6 @@
 ICE BUILDER AI — Implementation Roadmap
 Developer: ICE SOLO TEAM
-Status: PLANNED — NOT STARTED
+Status: STAGE 1 — FOUNDATION IN PROGRESS
 
 Development principle
 
@@ -9,22 +9,23 @@ Build in stages, test every stage, and avoid developing unverified systems on to
 Stage 0 — Blueprint approval
 
 - Review all documentation.
-- Resolve critical technical decisions.
-- Verify Blockbench integration.
-- Verify hosting options.
-- Confirm database and API contracts.
+- Resolve critical product and architecture decisions.
+- Record remaining technical verification as explicit gates for the relevant later stages.
 - Approve implementation scope.
 
 Acceptance:
-- Every document has an owner/status and no contradictory claims.
-- Critical data/security/API contracts are agreed.
+
+- Product scope and architecture are documented.
+- Critical data/security/API boundaries are recorded.
 - Hosting and AI provider constraints are documented.
 - Minecraft Bedrock 26.70 (official label 1.26.70) is the initial target profile.
 - Stable and Beta Script API tracks have separate compatibility profiles; Beta is explicitly experimental and requires its world experiment.
 - A process exists to verify and add newer Minecraft releases without silently changing existing projects.
-- Blockbench integration has a feasible proof-of-concept plan and licensing review.
-- All remaining unknowns are explicitly marked as blockers or deferred features.
-- User explicitly approves the blueprint before implementation.
+- Blockbench integration has a proof-of-concept and licensing review plan; integration is not assumed.
+- Remaining unknowns are explicitly marked as blockers or deferred features.
+- Owner explicitly approves the blueprint before implementation.
+
+Owner approval recorded: 2026-12-26. Approval authorizes Stage 1 foundation work only. It does not authorize paid services, billing activation, AI provider calls, database setup, deployment, or later stages.
 
 Stage 1 — Project foundation
 
@@ -36,15 +37,25 @@ Stage 1 — Project foundation
 - Establish environment configuration.
 
 Acceptance:
+
 - Application starts.
 - Frontend loads on Android.
 - Backend health check works.
+- TypeScript type-check and production build pass in CI.
+
+Current progress:
+
+- Initial scaffold committed on branch `stage-1-foundation`.
+- Fastify health endpoint and static frontend are implemented.
+- CI workflow is configured; successful execution is still required.
+- Android browser acceptance test is still required.
+- No deployment or external service setup has been performed.
 
 Stage 2 — Database and authentication
 
-- Configure Supabase.
+- Configure Supabase only after a fresh $0-plan and eligibility review.
 - Create SQL schema.
-- Implement RLS.
+- Implement and test RLS.
 - Configure private storage.
 - Connect authentication.
 
@@ -113,7 +124,7 @@ Stage 7 — Final product
 - Add monitoring.
 - Perform security review.
 - Test failure recovery.
-- Deploy private application.
+- Deploy private application only after separate review and authorization.
 
 Acceptance:
 - Recovery and deletion workflows work.
@@ -127,7 +138,7 @@ Stage 8 — Release approval
 - Verify backups.
 - Verify spending controls.
 - Verify documentation.
-- Approve release.
+- Obtain separate owner release approval.
 
 Global rules
 
@@ -136,7 +147,9 @@ Global rules
 - No unverified compatibility claims.
 - Keep working features stable.
 - Back up before major changes.
-- Test on the Note 10+ throughout development.
+- Test on the owner's Android device throughout development.
+- Do not weaken worker isolation to fit a free hosting tier.
+- Keep the app private-first; public release is optional and requires separate approval.
 
 Final condition: Implementation is complete only when all required acceptance criteria pass.
 
@@ -160,10 +173,8 @@ Stage 0 owner decisions recorded — 2026-12-26:
 - Script APIs: both Stable and Beta supported as separate compatibility profiles. Stable is the default recommendation; Beta is opt-in, labelled experimental and requires the corresponding world experiment.
 - Product scope: all planned addon categories remain in the full product target.
 - 3D sequencing: deliver AI generation, preview, validation and export first; build advanced ICE MODEL STUDIO editing alongside it after Blockbench and Android verification.
-- Audience: private-first. Public release is optional and requires a separate owner decision after extensive testing; private gatekeeping indefinitely is acceptable.
-- Testing: owner can test packages in Android Minecraft.
-- Budget: strict $0; no paid service, trial, API call or payment activation without explicit approval.
+- Audience: private-first; public release is optional and requires a separate owner decision after extensive testing.
+- Testing: owner can test generated builds in Android Minecraft.
+- Budget: strict $0; no paid service, trial, API call or payment activation without separate explicit approval.
 
-Stage 0 is prepared but not approved. Remaining gates are technical verification of the 26.70 compatibility matrix, separate stable/beta fixtures, Blockbench/Android proof-of-concept, provider eligibility checks and a secure worker-host decision. The owner must explicitly approve Stage 0 before implementation. No implementation is authorized by this roadmap.
-
-No implementation is authorized by this roadmap. User approval is a separate explicit gate.
+Stage 0 approved by the owner on 2026-12-26 for progression into Stage 1 foundation. Remaining technical verification is tracked as gates for the relevant later work; it must not be represented as completed.
