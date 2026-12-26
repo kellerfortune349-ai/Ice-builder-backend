@@ -1,31 +1,13 @@
-const healthDot = document.querySelector("#health-dot");
-const healthLabel = document.querySelector("#health-label");
-const apiStatus = document.querySelector("#api-status");
-const apiDetail = document.querySelector("#api-detail");
-const apiDot = document.querySelector("#api-dot");
-
-function setHealth(healthy, label, detail) {
-  const color = healthy ? "#54c58a" : "#d49b3e";
-  healthDot.style.background = color;
-  apiDot.style.background = color;
-  healthLabel.textContent = label;
-  apiStatus.textContent = healthy ? "Online" : "Unavailable";
-  apiDetail.textContent = detail;
-}
-
-async function checkHealth() {
-  try {
-    const response = await fetch("/api/health", {
-      headers: { Accept: "application/json" },
-      cache: "no-store"
-    });
-    if (!response.ok) throw new Error("Health check returned an error.");
-    const result = await response.json();
-    if (result.status !== "ok") throw new Error("Service is not ready.");
-    setHealth(true, "API online", "Backend health check passed.");
-  } catch {
-    setHealth(false, "API unavailable", "The backend health check could not be completed.");
-  }
-}
-
+const pageTitles={chat:"AI Chat","make-addon":"Make Addon",projects:"My Projects",agents:"AI Team",models:"3D Model Studio",textures:"Texture Lab",builds:"Builds & Exports",settings:"Settings"};
+const healthDot=document.querySelector("#health-dot"),healthLabel=document.querySelector("#health-label");
+const sidebar=document.querySelector("#sidebar");
+function showPage(name){if(!pageTitles[name])return;document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active-page",p.id==="page-"+name));document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.classList.contains("nav-item")&&b.dataset.page===name));document.querySelector("#page-title").textContent=pageTitles[name];sidebar.classList.remove("open");window.scrollTo({top:0,behavior:"smooth"});}
+document.addEventListener("click",event=>{const button=event.target.closest("[data-page]");if(button){event.preventDefault();showPage(button.dataset.page);}});
+document.querySelector("#mobile-menu").addEventListener("click",()=>sidebar.classList.toggle("open"));
+async function checkHealth(){try{const response=await fetch("/api/health",{headers:{Accept:"application/json"},cache:"no-store"});if(!response.ok)throw new Error("offline");const data=await response.json();if(data.status!=="ok")throw new Error("offline");healthDot.style.background="#54c58a";healthLabel.textContent="Backend online";}catch{healthDot.style.background="#d49b3e";healthLabel.textContent="Backend unavailable";}}
 checkHealth();
+const agents=[["Project Manager","Coordinates tasks, priorities and project state."],["Prompt Engineer","Turns addon ideas into clear build specifications."],["Bedrock Architect","Plans pack structure, manifests and API compatibility."],["Main Coder","Implements scripts and addon files."],["Visual Designer","Plans visual assets and resource-pack presentation."],["Bug Hunter","Finds defects and proposes fixes."],["Compatibility Tester","Checks target versions and API profiles."],["Final Reviewer","Runs final quality and export checks."]];
+document.querySelector("#agent-grid").innerHTML=agents.map(([name,desc])=>'<article class="agent-card"><strong>'+name+'</strong><p>'+desc+'</p><span>PLANNED · NOT CONNECTED</span></article>').join("");
+document.querySelector("#chat-form").addEventListener("submit",event=>{event.preventDefault();const input=document.querySelector("#chat-input");if(input.value.trim()){input.value="";alert("AI chat is not connected in this foundation build yet. Your message was not sent or saved.");}});
+document.querySelector("#addon-form").addEventListener("submit",event=>{event.preventDefault();const name=document.querySelector("#addon-name").value.trim()||"Untitled addon";const idea=document.querySelector("#addon-idea").value.trim();if(!idea){document.querySelector("#addon-idea").focus();return;}const profile=document.querySelector("#api-profile").value;const version=document.querySelector("#target-version").value;const brief=["ICE BUILDER AI — ADDON PLANNING BRIEF","Addon: "+name,"Minecraft target: "+version,"Script API profile: "+profile,"","OWNER DESCRIPTION",idea,"","IMPLEMENTATION STATUS","Planning brief only. No files generated; no AI provider called; no project saved."];document.querySelector("#brief-output").textContent=brief.join("\n");document.querySelector("#addon-result").classList.remove("hidden");document.querySelector("#addon-result").scrollIntoView({behavior:"smooth",block:"nearest"});});
+document.querySelector("#copy-brief").addEventListener("click",async()=>{const text=document.querySelector("#brief-output").textContent;try{await navigator.clipboard.writeText(text);document.querySelector("#copy-brief").textContent="Copied";}catch{document.querySelector("#copy-brief").textContent="Select text to copy";}});
