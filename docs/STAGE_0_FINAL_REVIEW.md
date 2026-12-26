@@ -1,13 +1,13 @@
 # ICE BUILDER AI — Stage 0 Final Review
 
-Developer: ICE SOLO TEAM
-Review date: 2026-12-26
-Status: OWNER DECISIONS RECORDED — FINAL BLUEPRINT APPROVAL REQUIRED
-Implementation status: NOT STARTED
+Developer: ICE SOLO TEAM  
+Review date: 2026-12-26  
+Status: APPROVED FOR STAGE 1 FOUNDATION  
+Implementation status: STAGE 1 SCAFFOLD IN PROGRESS ON `stage-1-foundation`
 
 ## 1. Purpose
 
-This document consolidates the Stage 0 blueprint, current technical findings, feasibility boundaries and decisions that cannot safely be made without the product owner.
+This document consolidates the Stage 0 blueprint, current technical findings, feasibility boundaries and product-owner decisions.
 
 The target remains the complete ICE BUILDER AI platform:
 - Eight coordinated AI agents.
@@ -22,18 +22,18 @@ The target remains the complete ICE BUILDER AI platform:
 
 The project has not been reduced to a basic addon generator.
 
-## 2. Repository review
+## 2. Repository review and Stage 1 action
 
 The connected repository is:
 https://github.com/kellerfortune349-ai/Ice-builder-backend
 
-The current main-branch root listing contains the docs directory. The docs directory contains the 12 original planning documents. No application source files, deployment configuration, database migrations or worker code were present in the repository root listing during this review.
+The main branch held the planning documents before Stage 1 began. Stage 1 source files are being added on the separate `stage-1-foundation` branch so the existing main branch and blueprint remain untouched until review.
 
-This review updated documentation only. No application code was created, deleted or deployed.
+The owner explicitly approved Stage 0 and authorized Stage 1 foundation work on 2026-12-26.
 
 ## 3. Stage 0 document inventory
 
-Original planning documents:
+The repository contains the 12 original planning documents plus this Stage 0 review:
 1. PROJECT_OVERVIEW.md
 2. TECHNICAL_ARCHITECTURE.md
 3. DATABASE_DESIGN.md
@@ -46,10 +46,7 @@ Original planning documents:
 10. BLOCKBENCH_INTEGRATION.md
 11. DEPLOYMENT_PLAN.md
 12. IMPLEMENTATION_ROADMAP.md
-
-This Stage 0 review is the thirteenth document.
-
-Research and refinement were added to the provider, agent, database, API, Blockbench, deployment, security, addon-build, 3D-engine, overview and roadmap documents.
+13. STAGE_0_FINAL_REVIEW.md
 
 ## 4. Architecture direction
 
@@ -60,7 +57,7 @@ Research and refinement were added to the provider, agent, database, API, Blockb
 - PC browser support remains required.
 
 ### Backend and orchestration
-- Node.js, TypeScript and Fastify remain the planned backend stack.
+- Node.js, TypeScript and Fastify.
 - One central orchestration service coordinates eight logical agents.
 - Agents have role-specific instructions, tool permissions, task schemas and file ownership.
 - Independent work may run in parallel; dependent tasks wait for prerequisites.
@@ -68,7 +65,7 @@ Research and refinement were added to the provider, agent, database, API, Blockb
 - Use structured outputs and strict validation between agents.
 
 ### Data
-- Supabase PostgreSQL, Auth and private Storage remain preferred for initial development evaluation.
+- Supabase PostgreSQL, Auth and private Storage remain preferred candidates for evaluation, not yet configured.
 - Every exposed table must have reviewed grants and RLS policies.
 - Project files use immutable versions and content hashes.
 - Builds bind to exact file-version snapshots.
@@ -78,12 +75,9 @@ Research and refinement were added to the provider, agent, database, API, Blockb
 ### AI
 - One provider-neutral adapter interface and central model router.
 - Eight agents are logical roles, not eight separate subscriptions.
-- Groq remains a conditional free-tier candidate only, subject to current limits, privacy and account eligibility.
-- Gemini API is not approved because of documented age/audience restrictions requiring a formal eligibility review.
-- Mistral Free mode does not include API usage according to the reviewed documentation.
-- DeepSeek and OpenAI APIs are treated as paid unless a verified free allowance is explicitly available.
+- Provider availability, privacy terms, quotas, age/account eligibility and regional availability must be verified before integration.
 - Paid requests are blocked by default. No silent paid fallback.
-- Image generation has a separate provider and budget assessment.
+- No eligibility restrictions may be bypassed.
 
 ### Addon engine
 - Explicit Minecraft target version and versioned schemas.
@@ -94,11 +88,11 @@ Research and refinement were added to the provider, agent, database, API, Blockb
 - Static validation and real in-game tests are reported separately.
 
 ### 3D engine
-- The engine must generate real Bedrock geometry, textures, bones, UVs and animation data, not only concept images.
+- Generate real Bedrock geometry, textures, bones, UVs and animation data, not only concept images.
 - ICE MODEL STUDIO remains the primary ICE interface.
 - Blockbench remains the preferred candidate foundation, not yet an approved embedded/bundled component.
 - ICE BRIDGE remains a proposed adapter/plugin route.
-- The exact plugin/companion approach depends on a proof of concept and licensing review.
+- Exact plugin/companion approach depends on a proof of concept and licensing review.
 - Full Android editing parity is unverified. The target phone must be tested before that capability is promised.
 
 ## 5. Hosting and $0 feasibility
@@ -112,17 +106,13 @@ Preferred candidates for evaluation:
 
 The heavy worker host remains undecided. Free edge runtimes have strict CPU, memory and duration limits and are not approved for long-running agent orchestration, complex 3D processing or untrusted archive builds.
 
-A $0 development target does not guarantee:
-- Unlimited model or image generation.
-- Always-on background workers.
-- Durable free storage and backups.
-- Production reliability or unlimited traffic.
+A $0 development target does not guarantee unlimited model/image generation, always-on workers, durable free storage, backups or production reliability.
 
-No paid plan, billing method, service account, database or deployment has been created by this planning work.
+No paid plan, billing method, service account, database, provider or deployment has been created by this work.
 
 ## 6. Security baseline
 
-The blueprint now requires:
+The blueprint requires:
 - Server-side authorization for every project-scoped object.
 - Least-privilege database grants and RLS.
 - Private Storage with explicit access policies.
@@ -135,52 +125,56 @@ The blueprint now requires:
 - Explicit approvals for consequential actions.
 - Security tests before private release.
 
-If a free worker host cannot meet the isolation requirements, it must not be used for untrusted build processing.
+If a free worker host cannot meet isolation requirements, it must not be used for untrusted build processing.
 
 ## 7. Product-owner decisions recorded
 
-The product owner has supplied the following decisions on 2026-12-26:
+The product owner supplied these decisions on 2026-12-26:
 
 1. Target Minecraft version: Bedrock 26.70 (official changelog version label: 1.26.70).
-2. Future compatibility: continue evaluating each newer Bedrock release and add it through a tested compatibility update. Never silently change existing project targets.
-3. Script API: support both Stable and Beta tracks. Keep them as separate selectable compatibility profiles; Beta use is clearly labelled experimental and requires the relevant world experiment. Stable remains the recommended default for projects where reliability matters.
-4. Addon scope: the intended complete product scope includes resource packs, behavior packs, entities, items, blocks, recipes, scripts, textures, models and animations. Delivery can be staged, but the overall target is not reduced.
-5. 3D first-release decision delegated to the assistant: begin with AI asset generation, preview, validation and export as the dependable core; develop advanced ICE MODEL STUDIO editing alongside it, gated by Blockbench licensing and Android proof-of-concept. This is sequencing, not removal of the advanced studio from the product.
-6. Audience: private use first. Public release is optional and only considered after extensive stability, compatibility, privacy and security testing, with a separate explicit owner decision. The owner may choose to keep the product private indefinitely.
-7. Real testing: owner can test generated builds on Android Minecraft.
+2. Future compatibility: evaluate each newer Bedrock release and add it through a tested compatibility update. Never silently change existing project targets.
+3. Script API: support both Stable and Beta tracks as separate selectable compatibility profiles. Beta is experimental and requires the relevant world experiment. Stable is the recommended default.
+4. Addon scope: the complete product target includes resource packs, behavior packs, entities, items, blocks, recipes, scripts, textures, models and animations. Delivery can be staged, but the overall target is not reduced.
+5. 3D sequencing: begin with AI asset generation, preview, validation and export as the dependable core; develop advanced ICE MODEL STUDIO editing alongside it, gated by Blockbench licensing and Android proof-of-concept. This is sequencing, not removal.
+6. Audience: private use first. Public release is optional and only considered after extensive stability, compatibility, privacy and security testing, with a separate explicit owner decision. The product may remain private indefinitely.
+7. Testing: owner can test generated builds on Android Minecraft.
 8. Budget: strict $0. No paid services, paid trials, paid AI calls or payment-method activation without separate explicit approval.
 
-Provider account eligibility, age requirements, privacy terms and regional availability remain mandatory external compliance checks before integration. No eligibility restrictions may be bypassed.
+## 8. Deferred technical gates
 
-## 8. Remaining technical work and owner approval
-
-The research phase has recorded the product decisions above. The remaining work is technical verification, not another broad product questionnaire:
-- Build and maintain the 26.70 / 1.26.70 compatibility profile using official creator documentation.
-- Confirm exact manifest/content format versions and supported stable and beta module versions for that profile.
-- Create separate stable and beta test fixtures and clearly label beta output.
+These items remain open and must be completed before the related later-stage work:
+- Build the 26.70 / 1.26.70 compatibility profile using official creator documentation.
+- Confirm exact manifest/content format versions and supported stable/beta module versions.
+- Create separate stable and beta test fixtures and label beta output.
 - Verify each future Minecraft release before adding it to the supported matrix.
 - Perform Blockbench/ICE BRIDGE licensing and Android proof-of-concept tests.
-- Identify a $0-capable worker approach that meets security isolation; if none qualifies, disclose the limitation rather than weakening security.
-- Confirm provider eligibility and free API quota at the time of any integration.
+- Identify a $0-capable worker approach that meets security isolation; if none qualifies, disclose the limitation.
+- Confirm provider eligibility and free API quota before any integration.
 
-The product owner must still explicitly approve Stage 0 and authorize implementation as a separate step. No coding or service setup is authorized by the answers alone.
+These gates do not prevent the isolated Stage 1 project foundation from being created. They must not be represented as completed.
 
-## 9. Work that can proceed after approval
+## 9. Stage 1 scope and approval boundary
 
-Once the owner answers the decisions above and explicitly approves Stage 0:
-- Convert the database design into reviewed SQL migrations and RLS tests.
-- Finalize OpenAPI request/response schemas.
-- Create the exact compatibility matrix for the selected Bedrock version.
-- Define the first addon acceptance project and 3D proof-of-concept.
-- Select an eligible AI provider only after account, quota and privacy checks.
-- Test the Blockbench web/plugin route on the target Android device.
-- Reassess hosting for the exact worker requirements.
-- Then begin Stage 1 foundation work.
+Approved work:
+- Create the source folder structure.
+- Configure TypeScript and Fastify.
+- Create the responsive frontend.
+- Add the backend health endpoint.
+- Add GitHub CI checks.
+- Add safe environment configuration.
 
-## 10. Approval gate
+Not authorized by this approval:
+- Paid services, paid trials or billing activation.
+- AI provider integration or paid AI calls.
+- Supabase account/database setup.
+- Deployment or public release.
+- Stage 2 and later implementation.
+- Changes to repository visibility or account settings.
 
-Stage 0 is prepared for owner review but is not approved automatically.
+The app remains private-first in product design. Repository visibility is a separate setting and has not been changed.
 
-No code, database, provider integration, account setup, deployment or paid service may be started until the owner has reviewed the decisions and explicitly authorized implementation.
+## 10. Approval record
 
-The full ICE BUILDER AI scope remains the project target.
+Stage 0 was explicitly approved by the owner on 2026-12-26, with the instruction to start Stage 1.
+
+Stage 1 foundation work is authorized. All later stages and consequential external service/account actions require their own approval.
