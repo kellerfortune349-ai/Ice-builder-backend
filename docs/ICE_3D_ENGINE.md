@@ -178,3 +178,110 @@ Do not assume Blockbench can be embedded through an iframe or freely redistribut
 - Asset size limits.
 
 Rule: The ICE 3D ENGINE must generate valid Bedrock assets, not just attractive concept images.
+
+10. Confirmed asset pipeline and format boundaries
+
+The 3D engine must produce real editable asset data, not only concept renders.
+
+Core deliverables:
+- Bedrock geometry JSON for supported entity/block model workflows.
+- PNG texture files at declared dimensions.
+- Bedrock animation JSON with explicit animation identifiers and bone channels.
+- Animation-controller JSON where state-based animation selection is required.
+- A supported editable source project format for the verified Blockbench workflow.
+- A manifest/reference map connecting model, texture, animation and controller identifiers.
+
+The pipeline is:
+User brief → structured model specification → geometry/bone plan → UV/texture plan → geometry and texture generation → animation plan/data → editable project assembly → preview → structural validation → Bedrock export → addon build.
+
+The model specification must include:
+- Stable model ID and namespace.
+- Target Minecraft version and target asset format.
+- Geometry format version.
+- Texture dimensions and file references.
+- Bone IDs, parent relationships and pivot definitions.
+- Cube/mesh definitions and UV assignments.
+- Animation IDs, lengths, loop behavior and keyframes.
+- Required render-controller/client-entity references where applicable.
+- Declared limitations and unsupported features.
+
+Every generated file must be versioned and linked to the exact model specification that produced it.
+
+11. Model validation layers
+
+- JSON syntax and schema validation for the selected geometry/animation/controller versions.
+- Unique and valid identifiers.
+- Bone-parent references resolve; reject missing parents and cycles.
+- Geometry references valid bones.
+- UV coordinates fit the declared texture layout.
+- Texture files exist, decode and match declared dimensions.
+- Animation bone references resolve to existing bones.
+- Animation/controller/client-entity references resolve.
+- File and model complexity stay within configurable product limits.
+- Exported files reopen in the selected Blockbench format when that workflow is available.
+- Actual Minecraft import/runtime testing is recorded separately from static validation.
+
+A visually plausible preview is not proof of Bedrock compatibility.
+
+12. Blockbench integration decision
+
+Current official Blockbench information confirms:
+- Blockbench is open source under GPL-3.0 for its source code.
+- Its official repository describes a specific exception for external plugins and themes that interact with the API; plugins may be open-source, proprietary or paid under that exception.
+- It supports JavaScript plugins and identifies plugin variants as desktop, web or both.
+- It has dedicated Bedrock model and animation formats.
+
+Architecture consequence:
+- Keep ICE MODEL STUDIO as the ICE user-facing workspace.
+- Keep ICE BRIDGE as a separately versioned adapter/plugin candidate.
+- Prefer a separately launched or verified web Blockbench workflow over assuming iframe embedding.
+- A proprietary ICE BRIDGE plugin may be possible under Blockbench's stated plugin exception, but this does not automatically grant permission to copy, bundle, modify or redistribute Blockbench source code.
+- Any distribution of Blockbench source or modified builds requires a separate GPL compliance review.
+- Pin and test the exact Blockbench version and plugin API before implementation.
+
+13. Android capability gate
+
+Blockbench offers a web variant, which makes Android testing reasonable, but this research does not prove that the full editor is usable on the target phone.
+
+Required proof-of-concept tests:
+- Open the web editor in the Android browser.
+- Create and reopen a small Bedrock model.
+- Navigate the viewport with touch.
+- Select and edit cubes and bones.
+- Edit UVs and textures.
+- Preview a short animation.
+- Save/export a project and retrieve it through ICE BRIDGE.
+- Test memory use, responsiveness, viewport stability and browser recovery.
+
+If full editing is too heavy, retain ICE MODEL STUDIO as the main interface and offer an honest tiered workflow: mobile preview/inspection/basic edits first, advanced editing through the verified Blockbench route. Do not advertise untested full mobile parity.
+
+14. Preview technology direction
+
+- Use a lightweight browser 3D preview for quick inspection, with a deliberately limited feature set.
+- Keep the Blockbench integration for full authoring features.
+- Do not treat a generic glTF preview as the source of truth for Bedrock geometry or animation compatibility.
+- Preview rendering must be derived from the same versioned model data that is validated and exported.
+- Provide a fallback static preview if WebGL or device performance is unavailable.
+
+15. Research references
+
+- Blockbench source and license: https://github.com/JannisX11/blockbench
+- Blockbench plugin development: https://blockbench.net/wiki/docs/plugin/
+- Blockbench format features: https://blockbench.net/wiki/blockbench/formats/
+- Blockbench Bedrock modeling guide: https://blockbench.net/wiki/guides/bedrock-modeling/
+- Microsoft geometry reference: https://learn.microsoft.com/en-us/minecraft/creator/reference/content/visualreference/geometry.v1.21.0
+- Microsoft animations overview: https://learn.microsoft.com/en-us/minecraft/creator/documents/animations/animationsoverview
+
+Research date: 2026-12-26. Recheck current APIs, license and target format schemas before implementation.
+
+16. Remaining decisions
+
+- Exact supported Bedrock geometry and animation format versions.
+- First supported Blockbench version.
+- ICE BRIDGE plugin vs companion app vs mixed approach.
+- Android proof-of-concept results on the target device.
+- Exact model/texture complexity and upload limits.
+- Texture-generation provider and budget.
+- Which editing features are guaranteed in the first release.
+
+No 3D engine, studio, bridge, validator or generator has been implemented.
