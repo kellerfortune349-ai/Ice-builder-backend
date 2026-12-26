@@ -19,7 +19,9 @@ Acceptance:
 - Every document has an owner/status and no contradictory claims.
 - Critical data/security/API contracts are agreed.
 - Hosting and AI provider constraints are documented.
-- The first supported Minecraft version and stable Script API profile are selected.
+- Minecraft Bedrock 26.70 (official label 1.26.70) is the initial target profile.
+- Stable and Beta Script API tracks have separate compatibility profiles; Beta is explicitly experimental and requires its world experiment.
+- A process exists to verify and add newer Minecraft releases without silently changing existing projects.
 - Blockbench integration has a feasible proof-of-concept plan and licensing review.
 - All remaining unknowns are explicitly marked as blockers or deferred features.
 - User explicitly approves the blueprint before implementation.
@@ -152,15 +154,16 @@ Research and design work completed:
 - Bedrock addon packaging, manifest, Script API and static-validation strategy.
 - 3D asset pipeline, model data contracts and validation layers.
 
-Stage 0 is NOT YET APPROVED. Documentation can be prepared without user input, but these decisions require the product owner:
-1. Initial Minecraft Bedrock target version/platform profile.
-2. Stable-only Script API policy for the first release (recommended); any preview/Beta API support must be explicitly selected.
-3. Which first addon types/features are in the initial acceptance scope.
-4. Whether the first release must include the complete ICE MODEL STUDIO editing workflow or can deliver AI model generation + preview + export first while advanced editing waits for Blockbench/Android proof.
-5. Whether the product is intended only for the owner/private testing or for other users; this changes account eligibility, privacy, age and hosting requirements.
-6. A test method/device/world for verifying generated addons in actual Minecraft.
-7. Confirmation that the $0 ceiling remains strict, including no payment method or paid trial activation.
+Stage 0 owner decisions recorded — 2026-12-26:
+- Initial target: Minecraft Bedrock 26.70 (official changelog label 1.26.70).
+- Future releases: evaluate and test each new Minecraft version; add it to the supported matrix only after verification. Existing projects retain their pinned version.
+- Script APIs: both Stable and Beta supported as separate compatibility profiles. Stable is the default recommendation; Beta is opt-in, labelled experimental and requires the corresponding world experiment.
+- Product scope: all planned addon categories remain in the full product target.
+- 3D sequencing: deliver AI generation, preview, validation and export first; build advanced ICE MODEL STUDIO editing alongside it after Blockbench and Android verification.
+- Audience: private-first. Public release is optional and requires a separate owner decision after extensive testing; private gatekeeping indefinitely is acceptable.
+- Testing: owner can test packages in Android Minecraft.
+- Budget: strict $0; no paid service, trial, API call or payment activation without explicit approval.
 
-Do not ask for these one at a time during research. Present them together when the remaining documentation and cross-document consistency review are complete.
+Stage 0 is prepared but not approved. Remaining gates are technical verification of the 26.70 compatibility matrix, separate stable/beta fixtures, Blockbench/Android proof-of-concept, provider eligibility checks and a secure worker-host decision. The owner must explicitly approve Stage 0 before implementation. No implementation is authorized by this roadmap.
 
 No implementation is authorized by this roadmap. User approval is a separate explicit gate.
