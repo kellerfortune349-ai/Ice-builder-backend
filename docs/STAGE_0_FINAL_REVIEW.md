@@ -2,7 +2,7 @@
 
 Developer: ICE SOLO TEAM
 Review date: 2026-12-26
-Status: RESEARCH AND DOCUMENTATION COMPLETE — OWNER APPROVAL REQUIRED
+Status: OWNER DECISIONS RECORDED — FINAL BLUEPRINT APPROVAL REQUIRED
 Implementation status: NOT STARTED
 
 ## 1. Purpose
@@ -87,7 +87,7 @@ Research and refinement were added to the provider, agent, database, API, Blockb
 
 ### Addon engine
 - Explicit Minecraft target version and versioned schemas.
-- Stable Script API is the default direction; Beta/preview API is opt-in only.
+- Both Stable and Beta Script API tracks are supported as separate, explicitly selected compatibility profiles. Beta projects are experimental and require the relevant world experiment; stable projects remain the default for dependable builds.
 - Manifest, UUID, dependency, identifier, file reference, JSON, JavaScript syntax and package checks.
 - Generated JavaScript is not executed during static validation.
 - .mcaddon packaging follows Microsoft's documented archive structure, with actual import tests required.
@@ -137,35 +137,35 @@ The blueprint now requires:
 
 If a free worker host cannot meet the isolation requirements, it must not be used for untrusted build processing.
 
-## 7. Decisions requiring the product owner
+## 7. Product-owner decisions recorded
 
-These are the remaining questions that cannot be settled by documentation research alone.
+The product owner has supplied the following decisions on 2026-12-26:
 
-1. Target Minecraft version and platform:
-   Which exact Bedrock release should the first supported build target?
+1. Target Minecraft version: Bedrock 26.70 (official changelog version label: 1.26.70).
+2. Future compatibility: continue evaluating each newer Bedrock release and add it through a tested compatibility update. Never silently change existing project targets.
+3. Script API: support both Stable and Beta tracks. Keep them as separate selectable compatibility profiles; Beta use is clearly labelled experimental and requires the relevant world experiment. Stable remains the recommended default for projects where reliability matters.
+4. Addon scope: the intended complete product scope includes resource packs, behavior packs, entities, items, blocks, recipes, scripts, textures, models and animations. Delivery can be staged, but the overall target is not reduced.
+5. 3D first-release decision delegated to the assistant: begin with AI asset generation, preview, validation and export as the dependable core; develop advanced ICE MODEL STUDIO editing alongside it, gated by Blockbench licensing and Android proof-of-concept. This is sequencing, not removal of the advanced studio from the product.
+6. Audience: private use first. Public release is optional and only considered after extensive stability, compatibility, privacy and security testing, with a separate explicit owner decision. The owner may choose to keep the product private indefinitely.
+7. Real testing: owner can test generated builds on Android Minecraft.
+8. Budget: strict $0. No paid services, paid trials, paid AI calls or payment-method activation without separate explicit approval.
 
-2. Script API policy:
-   Confirm stable Script API only for the first release. Beta/preview support would be a separate explicit choice.
+Provider account eligibility, age requirements, privacy terms and regional availability remain mandatory external compliance checks before integration. No eligibility restrictions may be bypassed.
 
-3. First addon scope:
-   Which addon categories must the first working release support? For example, resource packs, behavior packs, entities, items, blocks, recipes, scripts, or a staged subset.
+## 8. Remaining technical work and owner approval
 
-4. First 3D release scope:
-   Must the first release include the complete advanced ICE MODEL STUDIO editing experience, or may it first deliver AI model/texture/bone/animation generation, preview and export while advanced editing waits for Blockbench and Android proof-of-concept results?
+The research phase has recorded the product decisions above. The remaining work is technical verification, not another broad product questionnaire:
+- Build and maintain the 26.70 / 1.26.70 compatibility profile using official creator documentation.
+- Confirm exact manifest/content format versions and supported stable and beta module versions for that profile.
+- Create separate stable and beta test fixtures and clearly label beta output.
+- Verify each future Minecraft release before adding it to the supported matrix.
+- Perform Blockbench/ICE BRIDGE licensing and Android proof-of-concept tests.
+- Identify a $0-capable worker approach that meets security isolation; if none qualifies, disclose the limitation rather than weakening security.
+- Confirm provider eligibility and free API quota at the time of any integration.
 
-5. Intended audience:
-   Is the first version private for your own projects, or is it intended for other users too? This changes authentication, privacy, account eligibility, moderation and hosting requirements.
+The product owner must still explicitly approve Stage 0 and authorize implementation as a separate step. No coding or service setup is authorized by the answers alone.
 
-6. Real Minecraft testing:
-   What target device/game version and test-world process will be available to confirm imports and gameplay? Automated static checks cannot replace this.
-
-7. Budget boundary:
-   Confirm that $0 remains strict, with no paid plans, payment methods, paid trials or paid AI calls unless separately approved.
-
-8. Provider eligibility:
-   Before any provider integration, confirm that the account holder and product audience meet that provider's current terms. Do not bypass age, identity, region or billing requirements. If a service requires an adult account or guardian involvement, follow its terms.
-
-## 8. Work that can proceed after approval
+## 9. Work that can proceed after approval
 
 Once the owner answers the decisions above and explicitly approves Stage 0:
 - Convert the database design into reviewed SQL migrations and RLS tests.
@@ -177,7 +177,7 @@ Once the owner answers the decisions above and explicitly approves Stage 0:
 - Reassess hosting for the exact worker requirements.
 - Then begin Stage 1 foundation work.
 
-## 9. Approval gate
+## 10. Approval gate
 
 Stage 0 is prepared for owner review but is not approved automatically.
 
