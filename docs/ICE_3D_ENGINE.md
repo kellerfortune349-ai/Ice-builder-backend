@@ -285,3 +285,15 @@ Research date: 2026-12-26. Recheck current APIs, license and target format schem
 - Which editing features are guaranteed in the first release.
 
 No 3D engine, studio, bridge, validator or generator has been implemented.
+
+
+17. Owner-approved first delivery sequence — 2026-12-26
+
+The product owner delegated the first-release sequencing decision.
+
+Recommended sequence:
+- First dependable 3D milestone: AI generation of real Bedrock geometry, textures, UV assignments, bones and animation data; preview; structural validation; export and integration into the addon build.
+- In parallel, develop ICE MODEL STUDIO as the primary workspace and validate the Blockbench/ICE BRIDGE approach.
+- Advanced editing is not removed from the product. Its release gate depends on licensing review, verified data exchange and Android proof-of-concept results.
+- The Android workflow must be tested on the owner's device before claiming full mobile authoring parity.
+- Keep a clear distinction between generated editable asset files and a rendered concept image.
