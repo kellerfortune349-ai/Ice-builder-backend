@@ -51,11 +51,21 @@ Black and crimson red.
 
 ## Budget
 Target: $0 using available free tiers.
+No unlimited free usage is assumed. Paid services and paid AI calls remain disabled unless explicitly approved.
 
 ## Development Rule
 Design and blueprint must be finalized
 before implementation begins.
 
-## Current Status
-Planning and architecture.
-No application code written yet.
+## Current Repository Status — 2026-12-26
+The connected GitHub repository currently contains the docs/ planning folder. The repository root listing returned no application source files. Therefore the repository is currently a documentation/blueprint repository; do not assume a backend prototype is present in this repository.
+No application code, database, worker, deployment or provider integration has been created through this planning work.
+
+## Current Product Status
+Planning and architecture. The full ICE BUILDER AI product remains the target; the scope is not reduced to a basic addon generator.
+
+## Important Feasibility Boundaries
+- The $0 target is a constraint, not a promise of unlimited compute, free image generation or always-on workers.
+- Heavy agent and build processing still needs a verified worker host.
+- Blockbench integration and full Android editing capability remain subject to proof-of-concept and licensing checks.
+- Provider eligibility, privacy and live quotas must be checked before integration.
