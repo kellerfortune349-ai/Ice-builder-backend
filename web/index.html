@@ -57,7 +57,7 @@
           </div>
           <form class="chat-composer" id="chat-form">
             <label class="sr-only" for="chat-input">Message ICE BUILDER AI</label>
-            <textarea id="chat-input" rows="2" placeholder="Message ICE BUILDER AI…" ></textarea>
+            <textarea id="chat-input" rows="2" placeholder="Message ICE BUILDER AI…"></textarea>
             <div class="composer-bottom"><span>AI chat engine is not connected yet</span><button type="submit" aria-label="Send message">↑</button></div>
           </form>
           <p class="fine-print">Foundation preview · Messages are not sent to an AI provider yet.</p>
@@ -68,7 +68,7 @@
         <div class="content-wrap">
           <div class="page-kicker">ADDON CREATION</div>
           <h1 class="page-heading">Make an <em>addon.</em></h1>
-          <p class="page-lead">Describe what you want to create. This is the future addon-builder workspace; generation and packaging are not connected yet.</p>
+          <p class="page-lead">Describe what you want to create. This prepares a local planning brief; generation and packaging are not connected yet.</p>
           <form class="builder-panel" id="addon-form">
             <label for="addon-name">Addon name</label>
             <input id="addon-name" maxlength="60" placeholder="e.g. Frostbound Weapons">
@@ -79,23 +79,58 @@
               <div><label for="target-version">Minecraft version</label><select id="target-version"><option>26.70</option></select></div>
             </div>
             <button class="primary-button" type="submit">Prepare addon brief <span>↗</span></button>
-            <p class="form-note">This prepares a local planning brief only. It does not generate files or call an AI service.</p>
+            <p class="form-note">This prepares a planning brief only. It does not generate files or call an AI service.</p>
           </form>
-          <div class="result-panel hidden" id="addon-result" aria-live="polite"><div class="result-title">YOUR ADDON BRIEF <span>LOCAL PREVIEW</span></div><pre id="brief-output"></pre><button class="secondary-button" id="copy-brief" type="button">Copy brief</button></div>
+          <div class="result-panel hidden" id="addon-result" aria-live="polite">
+            <div class="result-title">YOUR ADDON BRIEF <span>LOCAL PREVIEW</span></div>
+            <pre id="brief-output"></pre>
+            <div class="result-actions"><button class="secondary-button" id="copy-brief" type="button">Copy brief</button><button class="primary-button" id="save-brief-project" type="button">Save as project ↗</button></div>
+            <p class="form-note" id="save-brief-status" aria-live="polite"></p>
+          </div>
         </div>
       </section>
 
-      <section class="page" id="page-projects"><div class="content-wrap"><div class="page-kicker">YOUR WORK</div><h1 class="page-heading">My <em>projects.</em></h1><p class="page-lead">Your project library will live here. Project saving and file management are coming in a later stage.</p><div class="empty-state"><span>▣</span><h2>No projects yet</h2><p>Create your first addon when the project engine is connected.</p><button class="primary-button" data-page="make-addon">Start an addon ↗</button></div></div></section>
+      <section class="page" id="page-projects">
+        <div class="content-wrap">
+          <div class="page-kicker">YOUR WORK · STORED ON THIS DEVICE</div>
+          <h1 class="page-heading">My <em>projects.</em></h1>
+          <p class="page-lead">Create and manage your addon projects. They are stored in this browser on this device, not uploaded to a cloud service.</p>
+          <div class="project-toolbar"><span id="project-count">Loading projects…</span><div><button class="secondary-button" id="export-projects" type="button">Export backup</button><button class="secondary-button" id="import-projects-button" type="button">Import backup</button><input class="sr-only" id="import-projects-file" type="file" accept="application/json,.json"></div></div>
+          <form class="builder-panel project-create" id="project-create-form">
+            <div class="panel-heading"><h2>Create a project</h2><span>LOCAL SAVE</span></div>
+            <label for="project-name">Project name</label>
+            <input id="project-name" maxlength="60" placeholder="e.g. Frostbound Weapons" required>
+            <label for="project-description">Project description</label>
+            <textarea id="project-description" rows="3" maxlength="5000" placeholder="What are you planning to build?" required></textarea>
+            <div class="builder-options">
+              <div><label for="project-api-profile">Script API profile</label><select id="project-api-profile"><option value="Stable">Stable (recommended)</option><option value="Beta">Beta (experimental)</option><option value="No scripts">No scripts</option></select></div>
+              <div><label for="project-target-version">Minecraft version</label><select id="project-target-version"><option>26.70</option></select></div>
+            </div>
+            <button class="primary-button" type="submit">Create project <span>＋</span></button>
+            <p class="form-note" id="project-create-status" aria-live="polite"></p>
+          </form>
+          <div class="project-list" id="project-list" aria-live="polite"><div class="empty-state"><span>▣</span><h2>Loading projects…</h2></div></div>
+          <section class="builder-panel project-editor hidden" id="project-editor" aria-label="Project editor">
+            <div class="panel-heading"><h2 id="editor-heading">Edit project</h2><span>LOCAL PROJECT</span></div>
+            <label for="edit-project-name">Project name</label>
+            <input id="edit-project-name" maxlength="60" required>
+            <label for="edit-project-description">Project description</label>
+            <textarea id="edit-project-description" rows="5" maxlength="5000" required></textarea>
+            <div class="builder-options">
+              <div><label for="edit-project-api-profile">Script API profile</label><select id="edit-project-api-profile"><option value="Stable">Stable</option><option value="Beta">Beta</option><option value="No scripts">No scripts</option></select></div>
+              <div><label for="edit-project-target-version">Minecraft version</label><select id="edit-project-target-version"><option>26.70</option></select></div>
+            </div>
+            <div class="result-actions"><button class="primary-button" id="save-project-edit" type="button">Save changes</button><button class="secondary-button" id="close-project-editor" type="button">Close</button><button class="danger-button" id="delete-project" type="button">Delete project</button></div>
+            <p class="form-note" id="project-edit-status" aria-live="polite"></p>
+          </section>
+        </div>
+      </section>
 
       <section class="page" id="page-agents"><div class="content-wrap"><div class="page-kicker">MULTI-AGENT SYSTEM</div><h1 class="page-heading">The AI <em>team.</em></h1><p class="page-lead">Eight specialist roles are planned. They are not running or connected in this foundation preview.</p><div class="agent-grid" id="agent-grid"></div></div></section>
-
       <section class="page" id="page-models"><div class="content-wrap"><div class="page-kicker">ICE 3D ENGINE</div><h1 class="page-heading">3D Model <em>Studio.</em></h1><p class="page-lead">A dedicated space for Bedrock geometry, bones, UVs, textures, rigs and animations.</p><div class="empty-state"><span>◇</span><h2>Model Studio is planned</h2><p>AI model generation, editing, preview and validation will be added after the 3D integration and Android tests.</p></div></div></section>
-
       <section class="page" id="page-textures"><div class="content-wrap"><div class="page-kicker">ICE TEXTURE LAB</div><h1 class="page-heading">Texture <em>Lab.</em></h1><p class="page-lead">Texture creation, UV layout and material tools will be connected here.</p><div class="empty-state"><span>▧</span><h2>Texture tools are upcoming</h2><p>No texture generation is connected in this build.</p></div></div></section>
-
       <section class="page" id="page-builds"><div class="content-wrap"><div class="page-kicker">VALIDATION & EXPORT</div><h1 class="page-heading">Builds & <em>exports.</em></h1><p class="page-lead">Track validation, build logs and downloadable .mcaddon packages here.</p><div class="empty-state"><span>⌘</span><h2>No builds yet</h2><p>The build worker and Bedrock validator have not been implemented.</p></div></div></section>
-
-      <section class="page" id="page-settings"><div class="content-wrap"><div class="page-kicker">PREFERENCES</div><h1 class="page-heading">Workspace <em>settings.</em></h1><div class="settings-card"><h2>Project defaults</h2><p><strong>Minecraft target</strong><span>26.70</span></p><p><strong>Default Script API</strong><span>Stable</span></p><p><strong>Privacy</strong><span>Private-first</span></p><p><strong>Budget</strong><span>$0 — no paid services</span></p></div></div></section>
+      <section class="page" id="page-settings"><div class="content-wrap"><div class="page-kicker">PREFERENCES</div><h1 class="page-heading">Workspace <em>settings.</em></h1><div class="settings-card"><h2>Project defaults</h2><p><strong>Minecraft target</strong><span>26.70</span></p><p><strong>Default Script API</strong><span>Stable</span></p><p><strong>Privacy</strong><span>Private-first</span></p><p><strong>Storage</strong><span>Local on this device</span></p><p><strong>Budget</strong><span>$0 — no paid services</span></p></div></div></section>
     </main>
   </div>
 </body>
