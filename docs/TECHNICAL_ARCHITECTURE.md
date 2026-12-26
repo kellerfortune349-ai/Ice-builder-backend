@@ -2,7 +2,7 @@
 
 Developer: ICE SOLO TEAM
 
-Status: DESIGN / NOT IMPLEMENTED
+Status: APPROVED DESIGN — STAGE 1 FOUNDATION IN PROGRESS
 
 ## 1. Product Architecture
 
@@ -209,11 +209,9 @@ Colors:
 
 ## 13. Implementation Rule
 
-No application coding until the complete
-technical blueprint has been reviewed and approved.
+The owner approved the blueprint for Stage 1 foundation work on 2026-12-26.
 
-All unresolved technical decisions must be
-documented before implementation.
+Later stages remain gated by their documented technical verification, security, eligibility and owner-approval requirements. Stage 1 approval does not authorize paid services, provider calls, database setup, deployment or later-stage implementation.
 
 ## 14. Owner-approved Minecraft compatibility policy — 2026-12-26
 
