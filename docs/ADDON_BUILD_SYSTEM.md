@@ -9,7 +9,7 @@ Generate, validate and package Minecraft Bedrock addons.
 
 2. Supported output
 
-- ".mcaddon"
+- .mcaddon
 - Behavior packs
 - Resource packs
 - Required JSON and JavaScript files
@@ -76,3 +76,121 @@ Report errors with file paths and useful explanations. Never silently ignore fai
 - Download authorization.
 
 Rule: Never label an untested addon as in-game tested.
+
+9. Compatibility and version policy
+
+- Every project must pin an explicit target Minecraft Bedrock version.
+- Script API dependencies must be recorded separately from the Minecraft product version; they are not the same version number.
+- Use stable Script API modules by default.
+- Beta/preview APIs are opt-in only, clearly labelled experimental and must never be silently inserted into a normal project.
+- Maintain versioned schemas for manifests, entity definitions, blocks, items, geometry, animations, animation controllers, render controllers and Script API dependencies.
+- A new Minecraft release must not silently rewrite an existing project's target version.
+- Validate against the exact selected target profile and report unsupported or deprecated fields.
+- When the target version is unknown, ask the user or mark compatibility as UNVERIFIED; do not guess.
+
+10. Required validation layers
+
+A. Package structure
+- Validate expected pack roots and directory names.
+- Confirm each pack has the correct manifest.
+- Confirm the .mcaddon contains the intended .mcpack or .mcworld package files.
+- Reject unexpected files, path traversal and duplicate normalized paths.
+- Verify archive integrity and output checksum.
+
+B. Manifest validation
+- Parse JSON with duplicate-key detection where supported.
+- Validate format_version against the selected stable schema.
+- Validate header and module fields, module types, UUID syntax and UUID uniqueness.
+- Validate semantic pack version and min_engine_version.
+- Validate dependency UUIDs and version requirements.
+- Keep preview-only manifest formats disabled unless the project explicitly selects a preview target.
+
+C. Content validation
+- Validate each file against the schema for its file type and target version.
+- Check identifiers, namespaces, file naming and folder placement.
+- Resolve texture, geometry, animation, render-controller, sound and script references.
+- Check that referenced assets exist and are case-consistent.
+- Detect duplicate identifiers and conflicting definitions.
+- Validate JavaScript syntax and allowed imports without executing the generated code.
+- Check Script API module names and versions against the chosen compatibility profile.
+
+D. Review and evidence
+- Run independent structural review after automated checks.
+- Report each result with severity, file path, rule ID and explanation.
+- Distinguish errors, warnings and informational notices.
+- Preserve the exact immutable file-version snapshot used by the build.
+- Record validator version and schema/profile version.
+
+11. Package format decision
+
+Microsoft documents .mcaddon as a ZIP file containing .mcpack or .mcworld files. A .mcpack is itself a zipped resource or behavior pack.
+
+Planned packaging:
+- Build each behavior/resource pack as its own correctly structured archive.
+- Place the selected pack archives at the root of the final .mcaddon container.
+- Do not nest an extra arbitrary project folder around the packs.
+- Verify the finished archive can be listed and extracted by an independent ZIP reader.
+- Confirm that each contained pack has its manifest at the expected pack root.
+
+This packaging structure must be confirmed with a small import test in the target Minecraft Bedrock version before claiming full import compatibility.
+
+12. Validation status meanings
+
+APPROVED:
+- All required static checks pass.
+- No blocking errors remain.
+- The package is structurally valid.
+- In-game testing status is shown separately.
+
+PARTIAL:
+- A package can be produced, but one or more non-blocking checks are unavailable or warnings remain.
+- Missing tests and unsupported features are clearly listed.
+
+REJECTED:
+- A blocking schema, manifest, dependency, reference, packaging or security error exists.
+- No download is presented as a successful final build.
+
+Never imply that static validation proves gameplay behavior, multiplayer correctness, performance or in-game import success.
+
+13. Test matrix
+
+For each supported release profile, maintain:
+- Minecraft version and platform.
+- Stable Script API dependency versions.
+- Manifest and content schema versions.
+- Known feature support and deprecated fields.
+- Import test result.
+- Runtime test result, if actually performed.
+- Date and environment of the test.
+
+A test result for one version must not be generalized to every version or platform.
+
+14. Android delivery
+
+- Provide a direct authorized .mcaddon download.
+- Use a clear filename and content type.
+- Show file size and build status before download.
+- Provide concise Android import guidance after a verified build.
+- Do not claim the user's Minecraft installation imported the pack unless the user or a connected test environment confirms it.
+
+15. Research references
+
+- Microsoft Minecraft file extensions: https://learn.microsoft.com/en-us/minecraft/creator/documents/minecraftfileextensions
+- Microsoft manifest reference: https://learn.microsoft.com/en-us/minecraft/creator/reference/content/addonsreference/packmanifest
+- Microsoft comprehensive pack contents: https://learn.microsoft.com/en-us/minecraft/creator/documents/comprehensivepackcontents
+- Microsoft Script Module Versioning: https://learn.microsoft.com/en-us/minecraft/creator/documents/scripting/versioning
+- Microsoft latest platform version guidance: https://learn.microsoft.com/en-us/minecraft/creator/documents/practices/latestplatformversion
+
+Research date: 2026-12-26. Recheck schemas and version mappings against the selected release before implementation.
+
+16. Remaining decisions
+
+- First supported Minecraft release and platform profile.
+- Whether initial release is stable-API-only (recommended) and which stable API versions are in scope.
+- Numeric upload/archive/build limits.
+- ZIP library and worker runtime.
+- Exact automated schema validator strategy.
+- Device/game import and runtime test process.
+- Whether a user-provided test world/device will be used for manual acceptance.
+
+No build worker or validator has been implemented. This document is design-only.
