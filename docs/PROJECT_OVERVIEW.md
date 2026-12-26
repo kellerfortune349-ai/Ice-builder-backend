@@ -69,3 +69,14 @@ Planning and architecture. The full ICE BUILDER AI product remains the target; t
 - Heavy agent and build processing still needs a verified worker host.
 - Blockbench integration and full Android editing capability remain subject to proof-of-concept and licensing checks.
 - Provider eligibility, privacy and live quotas must be checked before integration.
+
+
+## Owner-approved product decisions — 2026-12-26
+- Initial Minecraft Bedrock target: 26.70 (official changelog version label 1.26.70).
+- Future Minecraft releases are added only after compatibility review and testing; projects keep their pinned target version.
+- Both Stable and Beta Script API tracks are supported as separate profiles. Stable is recommended by default; Beta is opt-in, experimental and requires the relevant world experiment.
+- Full addon scope includes all planned resource-pack, behavior-pack, entity, item, block, recipe, script, texture, model and animation capabilities.
+- 3D delivery sequence: AI generation, preview, validation and export first; advanced ICE MODEL STUDIO editing continues alongside this core, subject to Blockbench and Android verification.
+- Private use first. Public release is optional and only after extensive testing and a separate owner decision.
+- Owner can test generated packages on Android Minecraft.
+- Budget remains strict $0; no paid services or AI calls without separate explicit approval.
